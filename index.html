@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loulou Select | Instagram Curated Catalog</title>
+    <!-- Google Fonts: Inter & Noto Sans JP & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F5',
+                        sand: '#F2EDE4',
+                        taupe: '#D8CFC2',
+                        gold: '#B69B74',
+                        goldDark: '#9A805B',
+                        charcoal: '#2C2A29',
+                        muted: '#7A7571',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* カスタムスクロールバーとアニメーション */
+        body {
+            background-color: #FAF8F5;
+            color: #2C2A29;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-charcoal">
+
+    <!-- メインコンテナ（PCでも中央に美しく収まる最大幅設定） -->
+    <div class="max-w-3xl mx-auto min-h-screen bg-ivory shadow-[0_0_40px_rgba(44,42,41,0.03)] border-x border-taupe/30 pb-24">
+
+        <!-- PR表記バー（景品表示法・ステマ規制対応） -->
+        <div class="bg-sand/80 border-b border-taupe/40 py-1.5 px-4 text-center">
+            <p class="text-[11px] text-muted tracking-wider">
+                ※当サイトはアフィリエイト広告（Amazonアソシエイト・楽天アフィリエイト等）を利用しています
+            </p>
+        </div>
+
+        <!-- ヘッダー / プロフィールエリア -->
+        <header class="pt-8 pb-6 px-5 sm:px-8 text-center">
+            <div class="relative inline-block mb-3">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-gold via-taupe to-sand shadow-sm mx-auto">
+                    <img 
+                        src="https://placehold.co/200x200/2C2A29/FAF8F5?text=Loulou" 
+                        onerror="this.src='https://placehold.co/200x200/EAE3D9/2C2A29?text=L'"
+                        alt="Loulou Profile" 
+                        class="w-full h-full object-cover rounded-full border-2 border-ivory"
+                    >
+                </div>
+                <span class="absolute bottom-0 right-0 bg-charcoal text-ivory text-[10px] font-medium px-2 py-0.5 rounded-full shadow-sm tracking-widest uppercase">
+                    Select
+                </span>
+            </div>
+
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-charcoal">
+                Loulou <span class="text-base font-sans font-normal text-muted ml-1">/ ルル</span>
+            </h1>
+            <p class="text-xs text-goldDark font-medium tracking-widest uppercase mt-1 mb-3">
+                @loulou_curated_life
+            </p>
+            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed max-w-md mx-auto">
+                「大切な人に贈りたくなる、自分へのご褒美にも。」<br>
+                Instagramで紹介したギフト・お取り寄せグルメ・洗練ガジェットを投稿番号別にまとめています。
+            </p>
+
+            <!-- SNS & ガイドリンク -->
+            <div class="flex items-center justify-center gap-3 mt-4">
+                <a href="#instagram" onclick="showToast('Instagramプロフィールへ移動するデモリンクです'); return false;" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-taupe/70 text-xs font-medium text-charcoal hover:border-gold transition shadow-2xs">
+                    <svg class="w-3.5 h-3.5 text-goldDark" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+                <button onclick="openHowToModal()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-taupe/70 text-xs font-medium text-charcoal hover:border-gold transition shadow-2xs">
+                    <svg class="w-3.5 h-3.5 text-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    探し方ガイド
+                </button>
+            </div>
+        </header>
+
+        <!-- 検索＆カテゴリーフィルター（スティッキー固定） -->
+        <div class="sticky top-0 z-20 bg-ivory/95 backdrop-blur-md border-y border-taupe/40 px-4 sm:px-6 py-3">
+            <!-- 検索バー -->
+            <div class="relative mb-3">
+                <span class="absolute inset-y-0 left-3.5 flex items-center text-muted">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </span>
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="投稿番号 (例: #08) や商品名・キーワードで検索..." 
+                    class="w-full pl-10 pr-9 py-2.5 bg-white border border-taupe/70 rounded-xl text-xs sm:text-sm text-charcoal placeholder-muted/80 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15 transition"
+                >
+                <button 
+                    id="clearSearchBtn" 
+                    onclick="clearSearch()" 
+                    class="hidden absolute inset-y-0 right-3 flex items-center text-muted hover:text-charcoal"
+                    aria-label="検索をクリア"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- カテゴリータブ -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <!-- JSで動的に生成 -->
+            </div>
+        </div>
+
+        <!-- 件数表示 & ソート -->
+        <div class="px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between text-xs text-muted">
+            <span id="resultCount">全 8 件の投稿</span>
+            <span class="text-[11px] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                タップで商品リンクを表示
+            </span>
+        </div>
+
+        <!-- Instagram投稿別グリッド表示（メインコンテンツ） -->
+        <main class="px-4 sm:px-6 pt-1">
+            <div id="postsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                <!-- JSで投稿カードをレンダリング -->
+            </div>
+
+            <!-- 検索結果ゼロ時の表示 -->
+            <div id="emptyState" class="hidden py-16 text-center">
+                <div class="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center text-muted mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <p class="text-sm font-medium text-charcoal mb-1">一致する投稿が見つかりませんでした</p>
+                <p class="text-xs text-muted mb-4">別のキーワードや投稿番号（例：01〜08）をお試しください。</p>
+                <button onclick="resetAllFilters()" class="px-4 py-2 rounded-full bg-charcoal text-ivory text-xs font-medium hover:bg-charcoal/90 transition">
+                    すべて表示に戻す
+                </button>
+            </div>
+        </main>
+
+        <!-- フッター -->
+        <footer class="mt-14 pt-8 pb-6 px-6 border-t border-taupe/40 text-center text-xs text-muted">
+            <p class="font-serif text-lg text-charcoal mb-1">Loulou Select</p>
+            <p class="text-[11px] leading-relaxed max-w-md mx-auto mb-3">
+                掲載商品の価格や在庫状況は変動する場合がございます。最新の情報は各リンク先の販売ページにてご確認ください。
+            </p>
+            <p class="text-[10px] tracking-wider uppercase text-muted/70">
+                &copy; 2026 Loulou Curated Catalog. All Rights Reserved.
+            </p>
+        </footer>
+    </div>
+
+    <!-- 右下フローティング：管理・編集プレビューモード用ボタン -->
+    <div class="fixed bottom-5 right-5 z-30 flex items-center gap-2">
+        <button 
+            onclick="openAddPostModal()" 
+            class="flex items-center gap-1.5 px-4 py-3 rounded-full bg-charcoal text-ivory text-xs font-medium shadow-lg hover:bg-goldDark transition active:scale-95 border border-white/10"
+        >
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>新規投稿を追加（デモ）</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. 投稿詳細モーダル / スライドアップドロワー -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+        <!-- 背景オーバーレイ -->
+        <div onclick="closeDetailModal()" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs animate-fade-in"></div>
+
+        <!-- ドロワー本体（スマホでは下からスライドアップ、PCでは中央モーダル） -->
+        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none p-0 sm:p-4">
+            <div class="pointer-events-auto w-full sm:max-w-xl max-h-[90vh] bg-ivory rounded-t-3xl sm:rounded-3xl shadow-2xl border border-taupe/50 flex flex-col overflow-hidden animate-slide-up">
+                
+                <!-- モーダルヘッダー -->
+                <div class="flex items-center justify-between px-5 py-4 bg-white border-b border-taupe/40 shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <span id="modalPostNumber" class="px-2.5 py-1 rounded-md bg-charcoal text-ivory text-[11px] font-semibold tracking-wider">
+                            POST #08
+                        </span>
+                        <span id="modalCategory" class="text-xs text-goldDark font-medium">
+                            ギフト・雑貨
+                        </span>
+                    </div>
+                    <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-sand/70 flex items-center justify-center text-charcoal hover:bg-taupe/50 transition" aria-label="閉じる">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- スクロール可能なコンテンツ領域 -->
+                <div class="overflow-y-auto p-5 sm:p-6 space-y-6">
+                    <!-- 投稿サマリーカード -->
+                    <div class="flex gap-4 items-start bg-white p-3.5 rounded-2xl border border-taupe/40 shadow-2xs">
+                        <img id="modalPostImage" src="" alt="" class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover shrink-0 bg-sand">
+                        <div class="min-w-0 flex-1">
+                            <p id="modalPostDate" class="text-[11px] text-muted mb-0.5">2026.11.14</p>
+                            <h2 id="modalPostTitle" class="text-sm sm:text-base font-semibold text-charcoal leading-snug mb-1.5">
+                                投稿タイトル
+                            </h2>
+                            <p id="modalPostCaption" class="text-xs text-charcoal/80 leading-relaxed">
+                                投稿キャプション
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 紹介アイテム一覧 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-semibold tracking-wider uppercase text-charcoal flex items-center gap-1.5">
+                                <span class="w-1.5 h-4 bg-gold rounded-full"></span>
+                                この投稿で紹介したアイテム
+                            </h3>
+                            <span id="modalItemCount" class="text-xs text-muted">3 items</span>
+                        </div>
+
+                        <div id="modalItemsList" class="space-y-4">
+                            <!-- JSで商品カードを挿入 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 新規投稿追加（管理プレビューデモ）モーダル -->
+    <!-- ===================================================================== -->
+    <div id="addPostModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+        <div onclick="closeAddPostModal()" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs animate-fade-in"></div>
+        <div class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center pointer-events-none p-0 sm:p-4">
+            <div class="pointer-events-auto w-full sm:max-w-lg max-h-[92vh] bg-ivory rounded-t-3xl sm:rounded-3xl shadow-2xl border border-taupe/50 flex flex-col overflow-hidden animate-slide-up">
+                
+                <div class="flex items-center justify-between px-5 py-4 bg-white border-b border-taupe/40 shrink-0">
+                    <div>
+                        <h2 class="text-sm font-semibold text-charcoal">新規投稿を追加（デモプレビュー）</h2>
+                        <p class="text-[11px] text-muted">追加したデータはブラウザに一時保存されます</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="resetDemoData()" class="text-[11px] text-muted underline hover:text-charcoal mr-1">
+                            初期データに戻す
+                        </button>
+                        <button onclick="closeAddPostModal()" class="w-8 h-8 rounded-full bg-sand/70 flex items-center justify-center text-charcoal hover:bg-taupe/50 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="addPostForm" onsubmit="handleAddPostSubmit(event)" class="overflow-y-auto p-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-charcoal mb-1">投稿番号 *</label>
+                            <input type="text" id="inputPostNumber" required placeholder="例: #09" class="w-full px-3 py-2 bg-white border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-charcoal mb-1">カテゴリー *</label>
+                            <select id="inputCategory" class="w-full px-3 py-2 bg-white border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                                <option value="ギフト・雑貨">ギフト・雑貨</option>
+                                <option value="グルメ・スイーツ">グルメ・スイーツ</option>
+                                <option value="ガジェット・家電">ガジェット・家電</option>
+                                <option value="ファッション">ファッション</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-charcoal mb-1">投稿タイトル *</label>
+                        <input type="text" id="inputPostTitle" required placeholder="例: 冬の夜長を楽しむリラックスギフト3選" class="w-full px-3 py-2 bg-white border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-charcoal mb-1">紹介文・ポイント</label>
+                        <textarea id="inputPostCaption" rows="2" placeholder="投稿の要約やおすすめポイントを入力..." class="w-full px-3 py-2 bg-white border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold"></textarea>
+                    </div>
+
+                    <div class="border-t border-taupe/50 pt-3">
+                        <p class="text-xs font-semibold text-goldDark mb-2.5">紹介アイテム情報（1点目）</p>
+                        <div class="space-y-3 bg-white p-3.5 rounded-2xl border border-taupe/40">
+                            <div>
+                                <label class="block text-[11px] font-medium text-charcoal mb-1">商品名 *</label>
+                                <input type="text" id="inputItemName" required placeholder="例: カシミヤブレンド 大判ストール" class="w-full px-3 py-2 bg-ivory/50 border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-medium text-charcoal mb-1">価格目安</label>
+                                    <input type="text" id="inputItemPrice" placeholder="例: ¥6,800（税込）" class="w-full px-3 py-2 bg-ivory/50 border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-medium text-charcoal mb-1">リンク先ボタン名</label>
+                                    <select id="inputLinkType" class="w-full px-3 py-2 bg-ivory/50 border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                                        <option value="amazon">Amazonで見る</option>
+                                        <option value="rakuten">楽天市場で見る</option>
+                                        <option value="official">公式サイトで見る</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-charcoal mb-1">一言レビュー</label>
+                                <input type="text" id="inputItemReview" placeholder="例: 肌触りが抜群で、専用ボックス入りなので贈り物にも◎" class="w-full px-3 py-2 bg-ivory/50 border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-charcoal mb-1">アフィリエイトURL（任意）</label>
+                                <input type="url" id="inputItemUrl" placeholder="https://..." class="w-full px-3 py-2 bg-ivory/50 border border-taupe rounded-xl text-xs focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex gap-2">
+                        <button type="button" onclick="closeAddPostModal()" class="flex-1 py-2.5 rounded-xl border border-taupe text-xs font-medium text-charcoal hover:bg-sand/50 transition">
+                            キャンセル
+                        </button>
+                        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-charcoal text-ivory text-xs font-medium hover:bg-goldDark transition shadow-sm">
+                            カタログに追加する
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. 探し方ガイドモーダル -->
+    <!-- ===================================================================== -->
+    <div id="howToModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+        <div onclick="closeHowToModal()" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs animate-fade-in"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="pointer-events-auto w-full max-w-sm bg-ivory rounded-3xl p-6 shadow-2xl border border-taupe/50 animate-fade-in">
+                <h3 class="font-serif text-xl font-semibold text-charcoal mb-3 text-center">How to Use</h3>
+                <ol class="space-y-3 text-xs text-charcoal/85 leading-relaxed mb-5">
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gold text-white font-semibold flex items-center justify-center shrink-0 text-[11px]">1</span>
+                        <span>Instagramの投稿画像・キャプションに記載されている<strong>「POST #番号」</strong>を確認します。</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gold text-white font-semibold flex items-center justify-center shrink-0 text-[11px]">2</span>
+                        <span>このページの検索バーに番号（例：<strong>#08</strong>）を入れるか、一覧から同じサムネイルをタップします。</span>
+                    </li>
+                    <li class="flex gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-gold text-white font-semibold flex items-center justify-center shrink-0 text-[11px]">3</span>
+                        <span>紹介されたアイテム一覧が表示されるので、ご希望のショップボタンから詳細をご覧ください。</span>
+                    </li>
+                </ol>
+                <button onclick="closeHowToModal()" class="w-full py-2.5 rounded-xl bg-charcoal text-ivory text-xs font-medium hover:bg-goldDark transition">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-charcoal text-ivory text-xs font-medium shadow-lg transition-all">
+        通知メッセージ
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JavaScript ロジック & サンプルデータ -->
+    <!-- ===================================================================== -->
+    <script>
+        // カテゴリー定義
+        const CATEGORIES = [
+            "すべて",
+            "ギフト・雑貨",
+            "グルメ・スイーツ",
+            "ガジェット・家電",
+            "ファッション"
+        ];
+
+        // 初期サンプルデータ（8投稿分・各1〜3アイテム）
+        const INITIAL_POSTS = [
+            {
+                id: "post-08",
+                postNumber: "#08",
+                category: "ギフト・雑貨",
+                date: "2026.11.15",
+                title: "センスが光る！3,000円〜5,000円台の洗練ハンドケア＆ルームフレグランス",
+                caption: "誕生日やちょっとしたお礼に迷ったらこれ。パッケージまで美しく、男女問わず喜ばれる実力派ギフトを3つ厳選しました。",
+                thumbnail: "https://placehold.co/600x600/EAE3D9/2C2A29?text=POST+%2308%0AAroma+%26+Care",
+                items: [
+                    {
+                        name: "ボタニカル アロマティック ハンドウォッシュ 300ml",
+                        price: "¥4,180（税込）",
+                        review: "洗面所に置くだけでホテルライクな空間に。ヒノキとベルガモットの深い香りに癒やされます。",
+                        image: "https://placehold.co/300x300/F2EDE4/2C2A29?text=Hand+Wash",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    },
+                    {
+                        name: "天然ソイワックス キャンドル（ウッドウィック）",
+                        price: "¥3,850（税込）",
+                        review: "火を灯すと焚き火のようにパチパチと小さな音が鳴るキャンドル。専用ギフトボックス付き。",
+                        image: "https://placehold.co/300x300/E5DDD0/2C2A29?text=Wood+Candle",
+                        links: [
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    },
+                    {
+                        name: "オーガニックコットン 今治タオルハンカチ 2枚セット",
+                        price: "¥2,970（税込）",
+                        review: "アイボリーとグレージュのニュアンスカラーが上品。吸水性とふわふわ感が長持ちします。",
+                        image: "https://placehold.co/300x300/EFECE6/2C2A29?text=Organic+Towel",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-07",
+                postNumber: "#07",
+                category: "グルメ・スイーツ",
+                date: "2026.11.10",
+                title: "週末のお取り寄せ贅沢スイーツ。濃厚テリーヌ＆スペシャリティコーヒー",
+                caption: "おうちカフェ時間を格上げしてくれる、冷凍庫に常備したい絶品スイーツと相性抜群のドリップバッグ。",
+                thumbnail: "https://placehold.co/600x600/3D352E/FAF8F5?text=POST+%2307%0AChocolat+%26+Coffee",
+                items: [
+                    {
+                        name: "生チョコ食感 濃厚ショコラテリーヌ（木箱入り）",
+                        price: "¥4,500（税込・送料込）",
+                        review: "口に入れた瞬間とろける濃厚なカカオの香り。薄くスライスして少しずつ楽しむのが至福です。",
+                        image: "https://placehold.co/300x300/3D352E/FAF8F5?text=Chocolat+Terrine",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    },
+                    {
+                        name: "自家焙煎 ドリップコーヒー アソート 12袋入",
+                        price: "¥2,480（税込）",
+                        review: "お湯を注ぐだけで本格ハンドドリップの味わい。甘いスイーツに合う深煎りブレンド入り。",
+                        image: "https://placehold.co/300x300/D8CFC2/2C2A29?text=Drip+Coffee",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-06",
+                postNumber: "#06",
+                category: "ガジェット・家電",
+                date: "2026.11.04",
+                title: "デスク周りがすっきり整う！ミニマルデザインの愛用品3選",
+                caption: "生活感を隠しつつ機能性も妥協しない、ベージュ・ホワイト系で揃えたデスク＆リビングガジェット。",
+                thumbnail: "https://placehold.co/600x600/DFD7CC/2C2A29?text=POST+%2306%0AMinimal+Gadget",
+                items: [
+                    {
+                        name: "3-in-1 折りたたみ式 ワイヤレス充電スタンド（Qi2対応）",
+                        price: "¥7,980（税込）",
+                        review: "iPhone・Apple Watch・イヤホンを同時充電。使わない時はコンパクトに折りたためて旅行にも最適。",
+                        image: "https://placehold.co/300x300/F2EDE4/2C2A29?text=3in1+Charger",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    },
+                    {
+                        name: "コードレス ポータブル LEDテーブルランプ",
+                        price: "¥6,490（税込）",
+                        review: "真鍮風のマットな質感が美しい間接照明。3段階調光でベッドサイドやダイニングにも。",
+                        image: "https://placehold.co/300x300/E5DDD0/2C2A29?text=Table+Lamp",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" }
+                        ]
+                    },
+                    {
+                        name: "静音設計 ワイヤレスメカニカルキーボード（アイボリー）",
+                        price: "¥11,800（税込）",
+                        review: "コトコトと心地よい打鍵感なのに静か。インテリアに馴染むカラーリングがお気に入り。",
+                        image: "https://placehold.co/300x300/FAF8F5/2C2A29?text=Keyboard",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-05",
+                postNumber: "#05",
+                category: "ファッション",
+                date: "2026.10.28",
+                title: "オンオフ使える名品！本革ミニショルダー＆華奢ゴールドアクセサリー",
+                caption: "シンプルなニットに合わせるだけで一気にこなれ感が出る、大人のベーシック小物まとめました。",
+                thumbnail: "https://placehold.co/600x600/C9B9A3/2C2A29?text=POST+%2305%0AMode+Accessories",
+                items: [
+                    {
+                        name: "イタリアンシュリンクレザー 2way ミニボストンバッグ",
+                        price: "¥16,500（税込）",
+                        review: "傷がつきにくい上質な本革。長財布や500mlボトルも見た目以上にしっかり収まります。",
+                        image: "https://placehold.co/300x300/D8CFC2/2C2A29?text=Leather+Bag",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    },
+                    {
+                        name: "サージカルステンレス 18Kコーティング フープピアス",
+                        price: "¥3,200（税込）",
+                        review: "金属アレルギー対応でつけっぱなしも安心。軽くて耳たぶが痛くならない絶妙なボリューム感。",
+                        image: "https://placehold.co/300x300/F2EDE4/2C2A29?text=Gold+Hoop",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-04",
+                postNumber: "#04",
+                category: "グルメ・スイーツ",
+                date: "2026.10.20",
+                title: "料理の腕が上がったと褒められる、無添加だし＆トリュフ調味料",
+                caption: "忙しい平日のごはん作りを助けてくれる、かけるだけ・入れるだけで味が決まる万能ストック。",
+                thumbnail: "https://placehold.co/600x600/E6DFD3/2C2A29?text=POST+%2304%0AGourmet+Pantry",
+                items: [
+                    {
+                        name: "白トリュフ香る エクストラバージンオリーブオイル 100ml",
+                        price: "¥2,700（税込）",
+                        review: "パスタやオムレツ、バゲットに数滴垂らすだけでレストランの香りに。ギフトにも大人気。",
+                        image: "https://placehold.co/300x300/EAE3D9/2C2A29?text=Truffle+Oil",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    },
+                    {
+                        name: "国産素材100% 黄金の焼きあごだしパック（20包）",
+                        price: "¥1,980（税込）",
+                        review: "食塩無添加なので自分好みの味付けに調整しやすい。お味噌汁のレベルが格段に上がります。",
+                        image: "https://placehold.co/300x300/F2EDE4/2C2A29?text=Dashi+Pack",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-03",
+                postNumber: "#03",
+                category: "ギフト・雑貨",
+                date: "2026.10.12",
+                title: "結婚祝い・新築祝いに失敗しない！実用性と美しさを兼ね備えたキッチン雑貨",
+                caption: "自分ではなかなか買わないけれど、もらうと毎日使いたくなる上質なテーブルウェア＆キッチンツール。",
+                thumbnail: "https://placehold.co/600x600/2C2A29/FAF8F5?text=POST+%2303%0ATableware+Gift",
+                items: [
+                    {
+                        name: "美濃焼 マット釉薬 リムプレート 24cm ペアセット",
+                        price: "¥5,500（税込）",
+                        review: "ワンプレート料理やパスタが映える絶妙なリム幅。食洗機・電子レンジ対応なのも嬉しいポイント。",
+                        image: "https://placehold.co/300x300/EAE3D9/2C2A29?text=Rim+Plate",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    },
+                    {
+                        name: "カトラリーレスト付き 燕三条 ステンレスカトラリーセット",
+                        price: "¥6,600（税込）",
+                        review: "口当たりの滑らかさが別格。マットゴールドの上品な輝きで特別な日の食卓にもぴったり。",
+                        image: "https://placehold.co/300x300/D8CFC2/2C2A29?text=Cutlery+Set",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-02",
+                postNumber: "#02",
+                category: "ガジェット・家電",
+                date: "2026.10.05",
+                title: "朝の身支度が5分短縮！美髪ケアと時短を叶えるヘアドライヤー",
+                caption: "大風量なのに驚くほど軽い。ダメージを抑えながら艶やかにまとまる愛用ヘアケア家電。",
+                thumbnail: "https://placehold.co/600x600/EFE9E0/2C2A29?text=POST+%2302%0ABeauty+Tech",
+                items: [
+                    {
+                        name: "高浸透イオン 速乾軽量ヘアドライヤー（サンドベージュ）",
+                        price: "¥24,800（税込）",
+                        review: "約360gの超軽量設計で腕が疲れない！自動温度調節機能でオーバードライを防いでくれます。",
+                        image: "https://placehold.co/300x300/EFE9E0/2C2A29?text=Hair+Dryer",
+                        links: [
+                            { label: "Amazonで見る", type: "amazon", url: "#affiliate-amazon-demo" },
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "post-01",
+                postNumber: "#01",
+                category: "ファッション",
+                date: "2026.09.28",
+                title: "季節の変わり目に重宝する、洗えるシルク混リブカーディガン",
+                caption: "冷房対策から秋口の羽織りまで長く活躍。自宅で手洗いできるイージーケアも魅力です。",
+                thumbnail: "https://placehold.co/600x600/DDD3C5/2C2A29?text=POST+%2301%0ASilk+Knit",
+                items: [
+                    {
+                        name: "ウォッシャブル シルクブレンド クルーネックカーディガン",
+                        price: "¥8,910（税込）",
+                        review: "ほのかな光沢感があり高見えします。ボタンを留めてプルオーバー風に着るのもおすすめ。",
+                        image: "https://placehold.co/300x300/DDD3C5/2C2A29?text=Cardigan",
+                        links: [
+                            { label: "楽天市場で見る", type: "rakuten", url: "#affiliate-rakuten-demo" },
+                            { label: "公式サイトで見る", type: "official", url: "#affiliate-official-demo" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // 状態管理
+        const STORAGE_KEY = "loulou_curated_posts_v1";
+        let posts = [];
+        let selectedCategory = "すべて";
+        let searchQuery = "";
+
+        // 初期化処理
+        function initApp() {
+            loadPostsFromStorage();
+            renderCategoryTabs();
+            renderPostsGrid();
+            setupEventListeners();
+        }
+
+        // localStorageからデータ読み込み
+        function loadPostsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    posts = JSON.parse(saved);
+                } else {
+                    posts = [...INITIAL_POSTS];
+                }
+            } catch (e) {
+                console.error("Storage load error:", e);
+                posts = [...INITIAL_POSTS];
+            }
+        }
+
+        // localStorageへ保存
+        function savePostsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+            } catch (e) {
+                console.error("Storage save error:", e);
+            }
+        }
+
+        // カテゴリータブ描画
+        function renderCategoryTabs() {
+            const container = document.getElementById("categoryTabs");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+                            isActive 
+                            ? "bg-charcoal text-ivory shadow-2xs" 
+                            : "bg-white text-charcoal/80 border border-taupe/60 hover:border-gold"
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        // カテゴリー選択
+        function selectCategory(category) {
+            selectedCategory = category;
+            renderCategoryTabs();
+            renderPostsGrid();
+        }
+
+        // 検索・フィルター適用後の投稿取得
+        function getFilteredPosts() {
+            return posts.filter(post => {
+                const matchCategory = selectedCategory === "すべて" || post.category === selectedCategory;
+                if (!matchCategory) return false;
+
+                if (!searchQuery.trim()) return true;
+                const q = searchQuery.toLowerCase().trim();
+
+                // 投稿番号（#あり・なし両対応）、タイトル、キャプション、商品名で検索
+                const numClean = post.postNumber.toLowerCase().replace("#", "");
+                const qClean = q.replace("#", "");
+
+                const inPost = 
+                    post.postNumber.toLowerCase().includes(q) ||
+                    numClean.includes(qClean) ||
+                    post.title.toLowerCase().includes(q) ||
+                    post.caption.toLowerCase().includes(q) ||
+                    post.category.toLowerCase().includes(q);
+
+                const inItems = post.items.some(item => 
+                    item.name.toLowerCase().includes(q) || 
+                    item.review.toLowerCase().includes(q)
+                );
+
+                return inPost || inItems;
+            });
+        }
+
+        // 投稿グリッド描画
+        function renderPostsGrid() {
+            const grid = document.getElementById("postsGrid");
+            const emptyState = document.getElementById("emptyState");
+            const resultCount = document.getElementById("resultCount");
+            const filtered = getFilteredPosts();
+
+            resultCount.textContent = `全 ${filtered.length} 件の投稿`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(post => `
+                <article 
+                    onclick="openDetailModal('${post.id}')"
+                    class="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-taupe/40 shadow-2xs hover:shadow-md hover:border-gold/70 transition-all duration-300 flex flex-col"
+                >
+                    <!-- サムネイル画像エリア（正方形） -->
+                    <div class="relative aspect-square overflow-hidden bg-sand">
+                        <img 
+                            src="${post.thumbnail}" 
+                            onerror="this.src='https://placehold.co/600x600/EAE3D9/2C2A29?text=${encodeURIComponent(post.postNumber)}'"
+                            alt="${post.title}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                        >
+                        <!-- 投稿番号バッジ -->
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-charcoal/90 backdrop-blur-xs text-ivory text-[10px] sm:text-[11px] font-semibold tracking-wider shadow-xs">
+                            POST ${post.postNumber}
+                        </span>
+                        <!-- アイテム数バッジ -->
+                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-charcoal text-[10px] font-medium shadow-xs flex items-center gap-1">
+                            <svg class="w-3 h-3 text-goldDark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            ${post.items.length} ${post.items.length === 1 ? 'item' : 'items'}
+                        </span>
+                    </div>
+
+                    <!-- カードテキスト情報 -->
+                    <div class="p-3 sm:p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[10px] text-goldDark font-medium truncate">${post.category}</span>
+                                <span class="text-[10px] text-muted shrink-0">${post.date}</span>
+                            </div>
+                            <h2 class="text-xs sm:text-[13px] font-medium text-charcoal leading-snug line-clamp-2 group-hover:text-goldDark transition-colors">
+                                ${post.title}
+                            </h2>
+                        </div>
+                        <div class="mt-2.5 pt-2 border-t border-taupe/30 flex items-center justify-between text-[11px] text-muted">
+                            <span>詳細を見る</span>
+                            <svg class="w-3.5 h-3.5 text-goldDark group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // 投稿詳細モーダルを開く
+        function openDetailModal(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            document.getElementById("modalPostNumber").textContent = `POST ${post.postNumber}`;
+            document.getElementById("modalCategory").textContent = post.category;
+            document.getElementById("modalPostDate").textContent = post.date;
+            document.getElementById("modalPostTitle").textContent = post.title;
+            document.getElementById("modalPostCaption").textContent = post.caption;
+            
+            const imgEl = document.getElementById("modalPostImage");
+            imgEl.src = post.thumbnail;
+            imgEl.onerror = function() {
+                this.src = `https://placehold.co/300x300/EAE3D9/2C2A29?text=${encodeURIComponent(post.postNumber)}`;
+            };
+
+            document.getElementById("modalItemCount").textContent = `${post.items.length} ${post.items.length === 1 ? 'item' : 'items'}`;
+
+            // 商品リスト生成
+            const itemsListEl = document.getElementById("modalItemsList");
+            itemsListEl.innerHTML = post.items.map((item, idx) => `
+                <div class="bg-white rounded-2xl p-4 border border-taupe/50 shadow-2xs">
+                    <div class="flex gap-3.5 items-start">
+                        <div class="relative shrink-0">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.src='https://placehold.co/200x200/F2EDE4/2C2A29?text=ITEM+${idx+1}'"
+                                alt="${item.name}" 
+                                class="w-20 h-20 rounded-xl object-cover bg-sand border border-taupe/30"
+                            >
+                            <span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-gold text-white text-[10px] font-semibold flex items-center justify-center shadow-2xs">
+                                ${idx + 1}
+                            </span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="text-xs sm:text-sm font-semibold text-charcoal leading-snug mb-1">
+                                ${item.name}
+                            </h4>
+                            <p class="text-xs font-medium text-goldDark mb-1.5">
+                                ${item.price}
+                            </p>
+                            <p class="text-[11px] sm:text-xs text-charcoal/80 leading-relaxed bg-ivory p-2.5 rounded-xl border border-taupe/30">
+                                “${item.review}”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- アフィリエイトリンクボタン群 -->
+                    <div class="mt-3.5 pt-3 border-t border-taupe/30 flex flex-wrap gap-2">
+                        ${item.links.map(link => getLinkButtonHtml(link, item.name)).join("")}
+                    </div>
+                </div>
+            `).join("");
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        // アフィリエイトリンクボタンのスタイル分岐
+        function getLinkButtonHtml(link, itemName) {
+            let btnStyle = "bg-charcoal text-ivory hover:bg-charcoal/90";
+            let badgeDot = "bg-gold";
+
+            if (link.type === "amazon") {
+                btnStyle = "bg-[#232F3E] text-white hover:opacity-90";
+                badgeDot = "bg-[#FF9900]";
+            } else if (link.type === "rakuten") {
+                btnStyle = "bg-[#BF0000] text-white hover:opacity-90";
+                badgeDot = "bg-white";
+            } else if (link.type === "official") {
+                btnStyle = "bg-goldDark text-white hover:opacity-90";
+                badgeDot = "bg-ivory";
+            }
+
+            const isDemo = link.url.startsWith("#affiliate-");
+            const clickAttr = isDemo 
+                ? `onclick="handleAffiliateDemoClick('${link.label}', '${itemName.replace(/'/g, "\\'")}'); return false;"`
+                : `target="_blank" rel="noopener noreferrer sponsored"`;
+
+            return `
+                <a 
+                    href="${link.url}" 
+                    ${clickAttr}
+                    class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium transition shadow-2xs active:scale-[0.98] ${btnStyle}"
+                >
+                    <span class="w-1.5 h-1.5 rounded-full ${badgeDot}"></span>
+                    <span>${link.label}</span>
+                    <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            `;
+        }
+
+        // デモ用アフィリエイトボタンクリック時のフィードバック
+        function handleAffiliateDemoClick(label, itemName) {
+            showToast(`「${label}」のアフィリエイトURLへ遷移します（デモ）`);
+        }
+
+        // 投稿詳細モーダルを閉じる
+        function closeDetailModal() {
+            document.getElementById("detailModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        // 新規投稿追加モーダル開閉
+        function openAddPostModal() {
+            // 次の投稿番号を自動提案
+            const nextNum = String(posts.length + 1).padStart(2, "0");
+            document.getElementById("inputPostNumber").value = `#${nextNum}`;
+            document.getElementById("addPostModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeAddPostModal() {
+            document.getElementById("addPostModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        // 新規投稿フォーム送信
+        function handleAddPostSubmit(event) {
+            event.preventDefault();
+
+            let rawNum = document.getElementById("inputPostNumber").value.trim();
+            if (!rawNum.startsWith("#")) rawNum = "#" + rawNum;
+
+            const category = document.getElementById("inputCategory").value;
+            const title = document.getElementById("inputPostTitle").value.trim();
+            const caption = document.getElementById("inputPostCaption").value.trim() || "Instagramで紹介したおすすめアイテムです。";
+            const itemName = document.getElementById("inputItemName").value.trim();
+            const itemPrice = document.getElementById("inputItemPrice").value.trim() || "価格詳細はリンク先へ";
+            const linkType = document.getElementById("inputLinkType").value;
+            const itemReview = document.getElementById("inputItemReview").value.trim() || "シンプルで使い勝手が良く、長く愛用できる逸品です。";
+            const itemUrl = document.getElementById("inputItemUrl").value.trim() || "#affiliate-custom-demo";
+
+            const linkLabels = {
+                amazon: "Amazonで見る",
+                rakuten: "楽天市場で見る",
+                official: "公式サイトで見る"
+            };
+
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+
+            const newPost = {
+                id: "post-" + Date.now(),
+                postNumber: rawNum,
+                category: category,
+                date: dateStr,
+                title: title,
+                caption: caption,
+                thumbnail: `https://placehold.co/600x600/EAE3D9/2C2A29?text=POST+${encodeURIComponent(rawNum)}`,
+                items: [
+                    {
+                        name: itemName,
+                        price: itemPrice,
+                        review: itemReview,
+                        image: `https://placehold.co/300x300/F2EDE4/2C2A29?text=NEW+ITEM`,
+                        links: [
+                            { label: linkLabels[linkType], type: linkType, url: itemUrl }
+                        ]
+                    }
+                ]
+            };
+
+            posts.unshift(newPost);
+            savePostsToStorage();
+
+            // フィルターをリセットして先頭に表示
+            selectedCategory = "すべて";
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+
+            renderCategoryTabs();
+            renderPostsGrid();
+            closeAddPostModal();
+            document.getElementById("addPostForm").reset();
+            showToast(`POST ${rawNum} をカタログに追加しました`);
+        }
+
+        // 初期データへリセット
+        function resetDemoData() {
+            localStorage.removeItem(STORAGE_KEY);
+            posts = [...INITIAL_POSTS];
+            selectedCategory = "すべて";
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            renderCategoryTabs();
+            renderPostsGrid();
+            closeAddPostModal();
+            showToast("初期サンプルデータにリセットしました");
+        }
+
+        // ガイドモーダル開閉
+        function openHowToModal() {
+            document.getElementById("howToModal").classList.remove("hidden");
+        }
+        function closeHowToModal() {
+            document.getElementById("howToModal").classList.add("hidden");
+        }
+
+        // 検索・フィルター操作
+        function clearSearch() {
+            searchQuery = "";
+            const input = document.getElementById("searchInput");
+            input.value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderPostsGrid();
+            input.focus();
+        }
+
+        function resetAllFilters() {
+            selectedCategory = "すべて";
+            clearSearch();
+            renderCategoryTabs();
+        }
+
+        // トースト通知表示
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2800);
+        }
+
+        // イベントリスナー登録
+        function setupEventListeners() {
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                if (searchQuery.length > 0) {
+                    clearBtn.classList.remove("hidden");
+                } else {
+                    clearBtn.classList.add("hidden");
+                }
+                renderPostsGrid();
+            });
+
+            // Escキーでモーダルを閉じる
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeDetailModal();
+                    closeAddPostModal();
+                    closeHowToModal();
+                }
+            });
+        }
+
+        // アプリ起動
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
